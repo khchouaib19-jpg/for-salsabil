@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>For Salsabil ❤️</title>
+<meta name="description" content="Something special is waiting for you...">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffd3e0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="For Salsabil ❤️">
+<meta property="og:description" content="Something special is waiting for you...">
+<meta property="og:url" content="https://khchouaib19-jpg.github.io/for-salsabil/">
+<meta property="og:image" content="https://khchouaib19-jpg.github.io/for-salsabil/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="fonts/delius.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cherry.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-scene="stage">
+<div class="sky" aria-hidden="true"></div>
+<canvas id="air" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <div class="tools">
+    <button class="tool" id="music" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v11.5"/><circle cx="6.6" cy="18" r="2.6"/><circle cx="16.6" cy="15.8" r="2.6"/><path class="slash" d="M3 3l18 18"/></svg></button>
+    <button class="tool" id="vol" aria-label="Volume" aria-expanded="false" aria-controls="volpanel" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3.5L12 18V6L7.500 10z"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></button>
+    <div id="volpanel" hidden><input id="volume" type="range" min="0" max="100" value="60" aria-label="Music volume"></div>
+  </div>
+  <div class="progress" id="progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i class="thread"></i><i class="runner" data-art="heart"></i></div>
+  <button class="tool share" aria-label="Share this page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500L12 3.500l4 4M6 11H5v9h14v-9h-1"/></svg></button>
+</header>
+
+<main>
+<section id="stage" data-phase="wait" aria-label="Opening">
+  <p class="hello" id="hello" aria-live="polite"></p>
+  <button class="loulou intro-bunny" data-art="bunny-wave" data-whisper aria-label="Loulou the bunny"></button>
+  <div class="garden" data-garden="7"></div>
+
+  <div class="env-zone">
+    <div class="env" id="env">
+      <div class="env-shadow"></div>
+      <div class="env-back"></div>
+      <div class="note"><i data-art="heart"></i></div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <div class="band"></div>
+      <div class="knot"><i class="bow" data-art="bow"></i><i class="seal" data-art="heart"></i></div>
+    </div>
+    <button class="cta" id="open">OPEN MY HEART ❤️</button>
+  </div>
+
+  <div class="card-zone" id="cardzone">
+    <button class="loulou peek" data-art="bunny-peek" data-whisper aria-label="Loulou the bunny"></button>
+    <div class="card" id="card">
+      <div class="half bottom"></div>
+      <div class="half top"><div class="face inside"></div><div class="face cover"><i data-art="bow"></i></div></div>
+      <div class="card-text" aria-live="polite">
+        <p class="line" id="l1">DEAR SALSABIL...</p>
+        <p class="line" id="l2">I HAVE SOMETHING TO TELL YOU...</p>
+        <h2 class="shout" id="shout1" aria-label="I LOVE YOU SALSABIL ❤️"></h2>
+        <button class="cta" id="toletter">READ MY LETTER</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<article id="letter" lang="ar" dir="rtl" aria-labelledby="letter-title">
+<!--LETTER-->
+<div class="again" lang="en" dir="ltr"><button class="cta soft" data-again>READ MY LETTER AGAIN ❤️</button></div>
+</article>
+
+<section id="finale" aria-label="I love you Salsabil">
+  <div class="aura" aria-hidden="true"></div>
+  <div class="fin-top" aria-live="polite">
+    <p class="fin-line" id="finline"></p>
+    <h2 class="shout" id="shout2" aria-label="I LOVE YOU SALSABIL ❤️"></h2>
+    <p class="fin-line" id="forever">FOREVER AND ALWAYS.</p>
+  </div>
+  <div class="fin-bunny"><div class="loulou" data-art="bunny-heart"></div><button class="bigheart" data-art="glowheart" data-whisper aria-label="A beating heart. Tap it."></button></div>
+  <p class="sorry" lang="ar" dir="rtl">حقك علي يا حبيبتي وسامحيني ❤️</p>
+  <div class="fin-actions">
+    <button class="cta" id="restart">OPEN MY HEART AGAIN</button>
+    <div class="row"><button class="cta soft" data-again>READ AGAIN</button><button class="cta soft share">SHARE</button></div>
+  </div>
+  <div class="garden" data-garden="9"></div>
+</section>
+</main>
+<div id="toast" role="status"></div>
+<script src="art.js"></script><script src="air.js"></script><script src="sound.js"></script><script src="main.js"></script>
+</body>
+</html>
