@@ -6,7 +6,7 @@
 <title>For Salsabil ❤️</title>
 <meta name="description" content="Something special is waiting for you...">
 <meta name="robots" content="noindex,nofollow">
-<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#ffd3e0">
 <meta property="og:type" content="website">
 <meta property="og:title" content="For Salsabil ❤️">
@@ -22,14 +22,14 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body data-scene="stage">
-<div class="sky" aria-hidden="true"></div>
+<div class="sky" aria-hidden="true"><video id="silk" muted loop playsinline preload="auto" poster="media/silk.jpg"><source src="media/silk.mp4" type="video/mp4"></video></div>
 <canvas id="air" aria-hidden="true"></canvas>
 
 <header class="bar">
   <div class="tools">
-    <button class="tool" id="music" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v11.5"/><circle cx="6.6" cy="18" r="2.6"/><circle cx="16.6" cy="15.8" r="2.6"/><path class="slash" d="M3 3l18 18"/></svg></button>
+    <button class="tool" id="music" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v11.5"/><circle cx="6.6" cy="18" r="2.6"/><circle cx="16.6" cy="15.8" r="2.6"/><path class="slash" d="M3 3l18 18"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
     <button class="tool" id="vol" aria-label="Volume" aria-expanded="false" aria-controls="volpanel" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3.5L12 18V6L7.500 10z"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></button>
-    <div id="volpanel" hidden><input id="volume" type="range" min="0" max="100" value="60" aria-label="Music volume"></div>
+    <div id="volpanel" hidden><button id="mute" aria-pressed="false">Mute</button><input id="volume" type="range" min="0" max="100" value="60" aria-label="Music volume"></div>
   </div>
   <div class="progress" id="progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i class="thread"></i><i class="runner" data-art="heart"></i></div>
   <button class="tool share" aria-label="Share this page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500L12 3.500l4 4M6 11H5v9h14v-9h-1"/></svg></button>
@@ -37,9 +37,11 @@
 
 <main>
 <section id="stage" data-phase="wait" aria-label="Opening">
+  <div class="dim" aria-hidden="true"></div>
+  <div class="doors" id="doors" aria-hidden="true"><i class="door d-left"><b></b></i><i class="door d-right"><b></b></i><i class="door d-bottom"><b></b></i><i class="door d-top"><b></b></i></div>
   <p class="hello" id="hello" aria-live="polite"></p>
-  <button class="loulou intro-bunny" data-art="bunny-wave" data-whisper aria-label="Loulou the bunny"></button>
-  <div class="garden" data-garden="7"></div>
+  <button class="loulou intro-bunny" data-art="bunny-tulips" data-whisper aria-label="Loulou the bunny"></button>
+  <div class="garden" data-garden="8"></div>
 
   <div class="env-zone">
     <div class="env" id="env">
@@ -70,6 +72,10 @@
 </section>
 
 <article id="letter" lang="ar" dir="rtl" aria-labelledby="letter-title">
+<section class="song" id="song" lang="en" dir="ltr" aria-label="Our little love song">
+  <button id="playsong"><span class="disc" aria-hidden="true"><i data-art="heart"></i></span><span>OUR LITTLE LOVE SONG ♡</span></button>
+  <div id="player" hidden></div>
+</section>
 <section class="sheet"><div class="paper"></div>
 <i class="corner tl" data-art="bow" aria-hidden="true"></i><i class="corner tr" data-art="bow" aria-hidden="true"></i>
 <h1 class="letter-title para" id="letter-title" tabindex="-1">إليك قلبي قبل أن تسمعي عذري</h1>
@@ -118,6 +124,7 @@
 <p class="para">سامحيني ولا تدعي الخصام يأخذ منا ما بنيناه من محبة. فأنا لا أريد حياة أكون فيها على حق وأخسرك بل أريد حياة نخطئ فيها ونتعاتب <mark>ثم نعود إلى بعضنا بقلوب أكثر رحمة وحنانا</mark>.</p>
 <p class="para big">أريدك أنت لا أن أنتصر في الحديث معك.</p>
 </section>
+<figure class="picture"><img src="media/tulip-picture.webp" width="622" height="820" loading="lazy" alt="Hello Kitty holding a bouquet of pink tulips"></figure>
 <div class="again" lang="en" dir="ltr"><button class="cta soft" data-again>READ MY LETTER AGAIN ❤️</button></div>
 </article>
 
@@ -128,7 +135,7 @@
     <h2 class="shout" id="shout2" aria-label="I LOVE YOU SALSABIL ❤️"></h2>
     <p class="fin-line" id="forever">FOREVER AND ALWAYS.</p>
   </div>
-  <div class="fin-bunny"><div class="loulou" data-art="bunny-heart"></div><button class="bigheart" data-art="glowheart" data-whisper aria-label="A beating heart. Tap it."></button></div>
+  <div class="fin-duo"><img class="fin-pic" src="media/tulip-picture.webp" width="622" height="820" alt="Hello Kitty holding a bouquet of pink tulips"><div class="fin-bunny"><div class="loulou" data-art="bunny-heart"></div><button class="bigheart" data-art="glowheart" data-whisper aria-label="A beating heart. Tap it."></button></div></div>
   <p class="sorry" lang="ar" dir="rtl">حقك علي يا حبيبتي وسامحيني ❤️</p>
   <div class="fin-actions">
     <button class="cta" id="restart">OPEN MY HEART AGAIN</button>

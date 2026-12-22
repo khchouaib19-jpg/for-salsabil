@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const calm=Air.calm,body=document.body,stage=$('#stage'),letter=$('#letter'),finale=$('#finale'),env=$('#env'),card=$('#card'),hello=$('#hello');
 Art.fill();
-let run=0;                                             // each replay gets a new id, so old timers stop
+let run=0,musicOff=false;                                             // each replay gets a new id, so old timers stop
 const wait=ms=>new Promise(r=>setTimeout(r,calm?Math.min(ms,ms*.45):ms));
 const phase=p=>stage.dataset.phase=p;
 
@@ -11,8 +11,14 @@ function shout(el){const lines=['I LOVE','YOU','SALSABIL'];let i=0;
   el.innerHTML=lines.map(l=>`<span class="ln" aria-hidden="true">${l.split(' ').map(w=>`<span class="wd">${[...w].map(c=>`<b style="--i:${i++}">${c}</b>`).join('')}</span>`).join(' ')}</span>`).join('')+`<b class="em" style="--i:${i}" aria-hidden="true">${Art.art.heart}</b>`;}
 shout($('#shout1'));shout($('#shout2'));
 
-async function say(el,text,id){el.classList.remove('on');await wait(el.textContent?600:60);if(id!==run)return false;el.textContent=text;void el.offsetWidth;el.classList.add('on');return true;}
+async function say(el,text,id){el.classList.remove('on');await wait(el.textContent?600:60);if(id!==run)return false;let k=0;el.setAttribute('aria-label',text);el.innerHTML=text.split(' ').map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>c==='\uFE0F'?'':`<i style="--k:${k++}">${c==='❤'?'❤️':c}</i>`).join('')}</span>`).join(' ');void el.offsetWidth;el.classList.add('on');return true;}
 
+/* Four lace-edged flaps cover the screen like a closed envelope, then part */
+function doors(){const W=innerWidth,H=innerHeight,cx=W/2,cy=H/2,o=26;
+  const lace=(x1,y1,x2,y2)=>{const n=Math.max(6,Math.round(Math.hypot(x2-x1,y2-y1)/34)),r=(Math.hypot(x2-x1,y2-y1)/n/2).toFixed(1);let d='';for(let i=1;i<=n;i++)d+=`A${r} ${r} 0 0 1 ${(x1+(x2-x1)*i/n).toFixed(1)} ${(y1+(y2-y1)*i/n).toFixed(1)}`;return d;};
+  const P={left:`M-40 ${H+40}L-40 -40${lace(-40,-40,cx+o,cy)}${lace(cx+o,cy,-40,H+40)}Z`,right:`M${W+40} -40L${W+40} ${H+40}${lace(W+40,H+40,cx-o,cy)}${lace(cx-o,cy,W+40,-40)}Z`,
+    bottom:`M${W+40} ${H+20}L-40 ${H+20}${lace(-40,H+20,cx,cy-o)}${lace(cx,cy-o,W+40,H+20)}Z`,top:`M-40 -20L${W+40} -20${lace(W+40,-20,cx,cy+o)}${lace(cx,cy+o,-40,-20)}Z`};
+  for(const k in P)$('.door.d-'+k+' b').style.clipPath=`path('${P[k]}')`;}
 /* Scene 1 */
 async function intro(){const id=++run;
   body.dataset.scene='stage';scrollTo(0,0);Air.density(1);
@@ -20,9 +26,10 @@ async function intro(){const id=++run;
   $$('#l1,#l2,#shout1,#toletter').forEach(e=>e.classList.remove('on','gone'));$('#open').disabled=false;$('#toletter').disabled=true;
   hello.classList.remove('on');hello.textContent='';finReset();
   $$('.sheet,.para,.divider').forEach(e=>e.classList.remove('seen'));
-  phase('wait');await wait(350);if(id!==run)return;
-  phase('intro');await wait(1100);if(!await say(hello,'Something special is waiting for you...',id))return;
-  await wait(3000);if(id!==run)return;phase('envelope');}
+  closeSong();doors();phase('wait');await wait(1300);if(id!==run)return;
+  phase('intro');await wait(1700);if(!await say(hello,'Something special is waiting for you...',id))return;
+  await wait(3000);if(!await say(hello,'Just for you, Salsabil ❤️',id))return;
+  await wait(2300);if(id!==run)return;phase('envelope');}
 
 /* Scene 2 and 3 */
 async function open(){const id=run;$('#open').disabled=true;if(!musicOff)setMusic(true);
@@ -73,13 +80,21 @@ async function playFinale(){if(finPlayed)return;finPlayed=true;const f=++finRun,
   await wait(500);for(let i=0;i<4;i++){if(!ok())return;const r=$('#shout2').getBoundingClientRect();Air.burst(r.left+r.width*(.15+.23*i),r.top+r.height*.6,14);Sound.chime([86+i*2]);await wait(260);}
   await wait(900);if(!ok())return;finale.classList.add('forever');await wait(1300);if(!ok())return;finale.classList.add('sorry-on');await wait(1300);if(!ok())return;finale.classList.add('end');}
 
+/* The real song plays from the artist's own YouTube upload, inside the page, only when she taps it */
+const SONG='ARh_bhCqiiM';
+function closeSong(){$('#player').hidden=true;$('#player').innerHTML='';$('#song').classList.remove('playing');$('#playsong').hidden=false;}
+$('#playsong').onclick=()=>{setMusic(false);musicOff=true;const p=$('#player');p.hidden=false;$('#song').classList.add('playing');$('#playsong').hidden=true;
+  p.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${SONG}?autoplay=1&playsinline=1&rel=0&loop=1&playlist=${SONG}" title="Our little love song" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=${SONG}" target="_blank" rel="noopener">Open the song on YouTube</a>`;};
+const silk=$('#silk');if(calm)silk.remove();else{const go=()=>silk.play().catch(()=>{});go();addEventListener('pointerdown',go,{once:true});document.addEventListener('visibilitychange',()=>document.hidden?silk.pause():go());}
+
 /* Music, volume, share */
-let musicOff=false;
 function setMusic(v){v?Sound.start():Sound.stop();const m=$('#music');m.setAttribute('aria-pressed',Sound.on);$('#vol').hidden=!Sound.on;if(!Sound.on)panel(false);}
 function panel(v){$('#volpanel').hidden=!v;$('#vol').setAttribute('aria-expanded',v);}
-$('#music').onclick=()=>{musicOff=Sound.on;setMusic(!Sound.on);};
+$('#music').onclick=()=>{musicOff=Sound.on;if(!Sound.on)closeSong();setMusic(!Sound.on);};
+let muted=false;const level=()=>Sound.volume(muted?0:($('#volume').value/100)**1.5*1.3);
+$('#mute').onclick=()=>{muted=!muted;$('#mute').setAttribute('aria-pressed',muted);$('#mute').textContent=muted?'Unmute':'Mute';level();};
 $('#vol').onclick=()=>panel($('#volpanel').hidden);
-$('#volume').oninput=e=>Sound.volume((e.target.value/100)**1.5*1.3);
+$('#volume').oninput=()=>{if(muted)$('#mute').click();level();};
 let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600);}
 $$('.share').forEach(b=>b.onclick=async()=>{const url=location.origin+location.pathname;
   if(navigator.share){try{await navigator.share({title:'For Salsabil ❤️',url});return;}catch(e){if(e.name==='AbortError')return;}}

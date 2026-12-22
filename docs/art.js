@@ -24,7 +24,10 @@ const body='<ellipse cx="120" cy="228" rx="50" ry="46" fill="#ffc9d7"/><ellipse 
 const neck=`<g transform="translate(84 164) scale(.36)">${bowIn}</g>`;
 const arm='<path d="M80 204C66 210 58 224 62 236C66 244 78 242 84 232Z" fill="#ffd3de"/>';
 const S=s=>`<svg viewBox="0 0 240 284" class="bun">${s}</svg>`;
+const tulip=(x,y,r,c,d)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 14V46" stroke="#8fbf9a" stroke-width="5"/><path d="M0 16C-19 14-18-8-13-19C-8-15-3-11 0-5C3-11 8-15 13-19C18-8 19 14 0 16Z" fill="${c}"/><path d="M0 16C-10 9-9-11 0-22C9-11 10 9 0 16Z" fill="${d}"/></g>`;
+const posy=`<g class="posy"><path d="M84 214C70 206 66 194 68 186C80 190 90 200 94 212ZM156 214C170 206 174 194 172 186C160 190 150 200 146 212Z" fill="#a9d1b0"/>${tulip(88,190,-26,'#e5597f','#ff86a7')}${tulip(152,190,26,'#e5597f','#ff86a7')}${tulip(104,180,-10,'#ffb3c8','#ffd9e3')}${tulip(136,180,10,'#ffb3c8','#ffd9e3')}${tulip(120,186,0,'#cf2547','#e5597f')}<path d="M74 212Q97 224 120 212Q143 224 166 212L132 274Q120 280 108 274Z" fill="#fff4ee"/><path d="M89 217L116 277M105 217L122 278M135 217L118 278M151 217L124 277" stroke="#ff9dbb" stroke-width="3" opacity=".7"/><g transform="translate(98 232) scale(.22)">${bowIn}</g></g>`;
 const art={
+ 'bunny-tulips':S(`${body}${head}${neck}${posy}<ellipse cx="86" cy="236" rx="15" ry="12" fill="#ffd3de"/><ellipse cx="154" cy="236" rx="15" ry="12" fill="#ffd3de"/>`),
  heart, bow,
  'bunny-wave':S(`${body}${arm}<g class="wave"><path d="M156 210C176 206 196 190 200 172C200 160 186 158 182 168C176 184 162 190 150 196Z" fill="#ffd3de"/></g>${head}${neck}`),
  'bunny-peek':S(`${body}${head}${neck}`),
