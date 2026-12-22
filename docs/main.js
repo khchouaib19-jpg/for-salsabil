@@ -100,5 +100,6 @@ if(!calm&&matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>
 $('#open').onclick=open;$('#toletter').onclick=toLetter;$$('[data-again]').forEach(b=>b.onclick=again);
 $('#restart').onclick=()=>{body.classList.add('turn');setTimeout(()=>{intro();body.classList.remove('turn');},calm?50:600);};
 if('scrollRestoration' in history)history.scrollRestoration='manual';
+if(document.fonts)['400 20px Amiri','700 20px Ruqaa'].forEach(f=>document.fonts.load(f,'حبيبتي').catch(()=>{}));   // ready before the letter opens
 intro();
 })();
