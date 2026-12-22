@@ -1,23 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>For Salsabil ❤️</title>
-<meta name="description" content="Something special is waiting for you...">
+<title>إلى ابنتي سلسبيل ❤️</title>
+<meta name="description" content="شيء جميل ينتظرك...">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#ffd3e0">
 <meta property="og:type" content="website">
-<meta property="og:title" content="For Salsabil ❤️">
-<meta property="og:description" content="Something special is waiting for you...">
+<meta property="og:title" content="إلى ابنتي سلسبيل ❤️">
+<meta property="og:description" content="شيء جميل ينتظرك...">
 <meta property="og:url" content="https://khchouaib19-jpg.github.io/for-salsabil/">
 <meta property="og:image" content="https://khchouaib19-jpg.github.io/for-salsabil/share.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="preload" href="fonts/delius.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/cherry.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ruqaa-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/lalezar-ar.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -27,20 +27,21 @@
 
 <header class="bar">
   <div class="tools">
-    <button class="tool" id="music" aria-pressed="false" aria-label="Play or pause our song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v11.5"/><circle cx="6.6" cy="18" r="2.6"/><circle cx="16.6" cy="15.8" r="2.6"/><path class="slash" d="M3 3l18 18"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
-    <button class="tool" id="vol" aria-label="Volume" aria-expanded="false" aria-controls="volpanel" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3.5L12 18V6L7.500 10z"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></button>
-    <div id="volpanel" hidden><button id="mute" aria-pressed="false">Mute</button><input id="volume" type="range" min="0" max="100" value="60" aria-label="Music volume"></div>
+    <button class="tool" id="music" aria-pressed="false" aria-label="تشغيل أغنيتنا أو إيقافها"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v11.5"/><circle cx="6.6" cy="18" r="2.6"/><circle cx="16.6" cy="15.8" r="2.6"/><path class="slash" d="M3 3l18 18"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+    <button class="tool" id="vol" aria-label="مستوى الصوت" aria-expanded="false" aria-controls="volpanel" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3.5L12 18V6L7.500 10z"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></button>
+    <div id="songpanel" hidden><p>أغنيتنا تعزف هنا داخل الصفحة. اختاري ملفها من هاتفك مرة واحدة، ولن يغادر جهازك.</p><label class="cta">اختاري الأغنية<input id="songfile" type="file" accept="audio/*,.m4a,.mp3"></label></div>
+    <div id="volpanel" hidden><button id="mute" aria-pressed="false">كتم الصوت</button><input id="volume" type="range" min="0" max="100" value="60" aria-label="مستوى صوت الأغنية"></div>
   </div>
-  <div class="progress" id="progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i class="thread"></i><i class="runner" data-art="heart"></i></div>
-  <button class="tool share" aria-label="Share this page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500L12 3.500l4 4M6 11H5v9h14v-9h-1"/></svg></button>
+  <div class="progress" id="progress" role="progressbar" aria-label="تقدم القراءة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i class="thread"></i><i class="runner" data-art="heart"></i></div>
+  <button class="tool share" aria-label="مشاركة الصفحة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500L12 3.500l4 4M6 11H5v9h14v-9h-1"/></svg></button>
 </header>
 
 <main>
-<section id="stage" data-phase="wait" aria-label="Opening">
+<section id="stage" data-phase="wait" aria-label="البداية">
   <div class="dim" aria-hidden="true"></div>
   <div class="doors" id="doors" aria-hidden="true"><i class="door d-left"><b></b></i><i class="door d-right"><b></b></i><i class="door d-bottom"><b></b></i><i class="door d-top"><b></b></i></div>
   <p class="hello" id="hello" aria-live="polite"></p>
-  <button class="pal" data-whisper aria-label="A little message"><img src="media/tulip-picture.webp" width="622" height="820" alt="Hello Kitty holding a bouquet of pink tulips"><span class="halo" aria-hidden="true"><i data-art="heart" style="--n:0"></i><i data-art="heart" style="--n:1"></i><i data-art="heart" style="--n:2"></i><i data-art="heart" style="--n:3"></i><i data-art="heart" style="--n:4"></i><i data-art="heart" style="--n:5"></i></span></button>
+  <button class="pal" data-whisper aria-label="رسالة صغيرة"><img src="media/tulip-picture.webp" width="622" height="820" alt="هيلو كيتي تحمل باقة من التوليب الوردي"><span class="halo" aria-hidden="true"><i data-art="heart" style="--n:0"></i><i data-art="heart" style="--n:1"></i><i data-art="heart" style="--n:2"></i><i data-art="heart" style="--n:3"></i><i data-art="heart" style="--n:4"></i><i data-art="heart" style="--n:5"></i></span></button>
   <div class="garden" data-garden="8"></div>
 
   <div class="env-zone">
@@ -53,50 +54,47 @@
       <div class="band"></div>
       <div class="knot"><i class="bow" data-art="bow"></i><i class="seal" data-art="heart"></i></div>
     </div>
-    <button class="cta" id="open">OPEN MY HEART ❤️</button>
+    <button class="cta" id="open">افتحي قلبي ❤️</button>
   </div>
 
   <div class="card-zone" id="cardzone">
-    <button class="pal-card" data-whisper aria-label="A little message"><img src="media/tulip-picture.webp" width="622" height="820" alt="Hello Kitty holding a bouquet of pink tulips"><span class="halo" aria-hidden="true"><i data-art="heart" style="--n:0"></i><i data-art="heart" style="--n:1"></i><i data-art="heart" style="--n:2"></i><i data-art="heart" style="--n:3"></i><i data-art="heart" style="--n:4"></i><i data-art="heart" style="--n:5"></i></span></button>
+    <button class="pal-card" data-whisper aria-label="رسالة صغيرة"><img src="media/tulip-picture.webp" width="622" height="820" alt="هيلو كيتي تحمل باقة من التوليب الوردي"><span class="halo" aria-hidden="true"><i data-art="heart" style="--n:0"></i><i data-art="heart" style="--n:1"></i><i data-art="heart" style="--n:2"></i><i data-art="heart" style="--n:3"></i><i data-art="heart" style="--n:4"></i><i data-art="heart" style="--n:5"></i></span></button>
     <div class="card" id="card">
       <div class="half bottom"></div>
       <div class="half top"><div class="face inside"></div><div class="face cover"><i data-art="bow"></i></div></div>
       <div class="card-text" aria-live="polite">
-        <p class="line" id="l1">DEAR SALSABIL...</p>
-        <p class="line" id="l2">I HAVE SOMETHING TO TELL YOU...</p>
-        <h2 class="shout" id="shout1" aria-label="I LOVE YOU SALSABIL ❤️"></h2>
-        <button class="cta" id="toletter">READ MY LETTER</button>
+        <p class="line" id="l1">ابنتي سلسبيل...</p>
+        <p class="line" id="l2">عندي ما أقوله لك...</p>
+        <h2 class="shout" id="shout1" aria-label="أحبك يا ابنتي سلسبيل ❤️"></h2>
+        <button class="cta" id="toletter">اقرئي رسالتي</button>
       </div>
     </div>
   </div>
 </section>
 
-<article id="letter" lang="ar" dir="rtl" aria-labelledby="letter-title">
+<article id="letter" aria-labelledby="letter-title">
 <!--LETTER-->
-<figure class="picture"><img src="media/tulip-picture.webp" width="622" height="820" loading="lazy" alt="Hello Kitty holding a bouquet of pink tulips"></figure>
-<div class="again" lang="en" dir="ltr"><button class="cta soft" data-again>READ MY LETTER AGAIN ❤️</button></div>
+<figure class="picture"><img src="media/tulip-picture.webp" width="622" height="820" loading="lazy" alt="هيلو كيتي تحمل باقة من التوليب الوردي"></figure>
+<div class="again"><button class="cta soft" data-again>اقرئي رسالتي مرة أخرى ❤️</button></div>
 </article>
 
-<section id="finale" aria-label="I love you Salsabil">
+<section id="finale" aria-label="الختام">
   <div class="aura" aria-hidden="true"></div>
   <div class="fin-top" aria-live="polite">
     <p class="fin-line" id="finline"></p>
-    <h2 class="shout" id="shout2" aria-label="I LOVE YOU SALSABIL ❤️"></h2>
-    <p class="fin-line" id="forever">FOREVER AND ALWAYS.</p>
+    <h2 class="shout" id="shout2" aria-label="أحبك يا ابنتي سلسبيل ❤️"></h2>
+    <p class="fin-line" id="forever">اليوم، ودائما، وإلى الأبد.</p>
   </div>
-  <div class="fin-duo"><div class="fin-pic"><img src="media/tulip-picture.webp" width="622" height="820" alt="Hello Kitty holding a bouquet of pink tulips"><span class="halo" aria-hidden="true"><i data-art="heart" style="--n:0"></i><i data-art="heart" style="--n:1"></i><i data-art="heart" style="--n:2"></i><i data-art="heart" style="--n:3"></i><i data-art="heart" style="--n:4"></i><i data-art="heart" style="--n:5"></i></span></div><button class="bigheart" data-art="glowheart" data-whisper aria-label="A beating heart. Tap it."></button></div>
-  <p class="sorry" lang="ar" dir="rtl">حقك علي يا حبيبتي وسامحيني ❤️</p>
+  <div class="fin-duo"><div class="fin-pic"><img src="media/tulip-picture.webp" width="622" height="820" alt="هيلو كيتي تحمل باقة من التوليب الوردي"><span class="halo" aria-hidden="true"><i data-art="heart" style="--n:0"></i><i data-art="heart" style="--n:1"></i><i data-art="heart" style="--n:2"></i><i data-art="heart" style="--n:3"></i><i data-art="heart" style="--n:4"></i><i data-art="heart" style="--n:5"></i></span></div><button class="bigheart" data-art="glowheart" data-whisper aria-label="قلب ينبض، المسيه"></button></div>
+  <p class="sorry">حقك علي يا حبيبتي وسامحيني ❤️</p>
   <div class="fin-actions">
-    <button class="cta" id="restart">OPEN MY HEART AGAIN</button>
-    <div class="row"><button class="cta soft" data-again>READ AGAIN</button><button class="cta soft share">SHARE</button></div>
+    <button class="cta" id="restart">افتحي قلبي من جديد</button>
+    <div class="row"><button class="cta soft" data-again>اقرئي مجددا</button><button class="cta soft share">مشاركة</button></div>
   </div>
   <div class="garden" data-garden="9"></div>
 </section>
 </main>
-<section id="song" aria-label="Our little love song" hidden>
-  <div id="player"></div>
-  <p>OUR LITTLE LOVE SONG ♡ <a href="https://www.youtube.com/watch?v=ARh_bhCqiiM" target="_blank" rel="noopener">Open on YouTube</a></p>
-</section>
+<audio id="oursong" loop preload="auto"></audio>
 <div id="toast" role="status"></div>
 <script src="art.js"></script><script src="air.js"></script><script src="main.js"></script>
 </body>

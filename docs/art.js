@@ -25,6 +25,6 @@ window.Art={art,flowers,HEART,fill(root=document){
   root.querySelectorAll('[data-art]').forEach(e=>{ if(!e.dataset.done){ e.innerHTML=art[e.dataset.art]; e.dataset.done=1; e.querySelectorAll('svg').forEach(s=>s.setAttribute('aria-hidden','true')); }});
   root.querySelectorAll('[data-garden]').forEach(g=>{ const n=+g.dataset.garden;
     g.innerHTML=Array.from({length:n},(_,i)=>{ const t=i/(n-1), edge=Math.abs(t-.5)*2;
-      return `<button class="flower" data-whisper aria-label="Flower" style="--i:${i};left:${(t*100).toFixed(1)}%;--s:${(.62+edge*.5+(i%2?-.12:.06)).toFixed(2)};--r:${((t-.5)*16).toFixed(1)}deg">${flowers[i%3]}</button>`;}).join('');});
+      return `<button class="flower" data-whisper aria-label="زهرة" style="--i:${i};left:${(t*100).toFixed(1)}%;--s:${(.62+edge*.5+(i%2?-.12:.06)).toFixed(2)};--r:${((t-.5)*16).toFixed(1)}deg">${flowers[i%3]}</button>`;}).join('');});
 }};
 })();
