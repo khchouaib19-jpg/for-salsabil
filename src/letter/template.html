@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>إلى ابنتي سلسبيل ❤️</title>
+<meta name="description" content="هناك كلمات لم أجد لها مكاناً إلا في قلبي...">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f6cdd4">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_DZ">
+<meta property="og:title" content="إلى ابنتي سلسبيل ❤️">
+<meta property="og:description" content="هناك كلمات لم أجد لها مكاناً إلا في قلبي...">
+<meta property="og:url" content="https://khchouaib19-jpg.github.io/for-salsabil/letter/">
+<meta property="og:image" content="https://khchouaib19-jpg.github.io/for-salsabil/letter/img/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="fonts/ruqaa-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/amiri-ar.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/stage.css">
+<link rel="stylesheet" href="css/letter.css">
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<nav class="dock" aria-label="أدوات الرسالة">
+  <button id="music" class="round" aria-pressed="false" aria-label="تشغيل الموسيقى"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v11.500"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="15.500" r="2.500"/><path class="slash" d="M4 3l17 18"/></svg></button>
+  <button class="round" data-replay aria-label="إعادة مشاهدة فتح الرسالة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.300-5.200M5 4v4.500h4.500"/></svg></button>
+</nav>
+<audio id="lullaby" src="audio/lullaby.m4a" loop preload="none"></audio>
+
+<main>
+<section id="stage" data-phase="idle" aria-label="فتح الرسالة">
+  <p class="whisper">هناك كلمات لم أجد لها مكاناً إلا في قلبي...</p>
+  <div class="env" aria-hidden="true">
+    <div class="env-in"></div>
+    <div class="card"><span>سلسبيل</span></div>
+    <div class="flap left"><img src="img/env-left.webp" alt=""><img class="in" src="img/env-right-in.webp" alt=""></div>
+    <div class="flap right"><img src="img/env-right.webp" alt=""><img class="in" src="img/env-left-in.webp" alt=""></div>
+    <div class="flap bottom"><img src="img/env-bottom.webp" alt=""><img class="in" src="img/env-bottom-in.webp" alt=""><b class="to">إلى سلسبيل</b></div>
+    <div class="flap top"><img src="img/env-top.webp" alt=""><img class="in" src="img/env-top-in.webp" alt=""></div>
+    <img class="seal" src="img/env-seal.webp" alt="">
+  </div>
+  <button id="open" class="ribbon">افتحي رسالتكِ</button>
+  <div class="veil" aria-hidden="true"></div>
+  <div class="hail">
+    <img class="friend" src="img/bouquet.webp" width="638" height="786" alt="هيلو كيتي وسط باقة من التوليب الوردي والبنفسجي">
+    <h1 id="headline" tabindex="-1"><!--HEADLINE--></h1>
+    <a class="down" href="#letter">اقرئي الرسالة<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  </div>
+</section>
+
+<article id="letter">
+<!--LETTER-->
+</article>
+
+<section id="finale" aria-label="الختام">
+  <p class="last">لسنا خصمين كي ينتصر أحدنا، نحن قلبان ينبغي أن ينتصر بينهما الودّ</p>
+  <p class="dedication">إلى سلسبيل… بكل ما في القلب من محبة واعتذار وصدق. ❤️</p>
+  <div class="acts">
+    <button id="copy" class="ribbon">نسخ الرسالة</button>
+    <button id="share" class="ribbon soft">مشاركة الرابط</button>
+    <button data-replay class="plain">إعادة مشاهدة فتح الرسالة</button>
+  </div>
+  <img class="peek" src="img/plush-friend.webp" width="418" height="500" loading="lazy" alt="هيلو كيتي القطيفية تطلّ من طرف الصفحة وتغمز">
+</section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
